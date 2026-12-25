@@ -370,6 +370,10 @@
             letter-spacing: .06em;
         }
 
+        #zona-escena {
+            display: none;
+        }
+
         .pie {
             grid-column: 1;
             grid-row: 2;
@@ -422,76 +426,87 @@
 
         @media (max-width: 859px) {
             .hud {
+                height: 100dvh;
                 min-height: 100dvh;
-                padding: 26px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+                padding: 36px 14px calc(18px + env(safe-area-inset-bottom, 0px));
                 display: flex;
                 flex-direction: column;
-                justify-content: space-between;
                 align-items: center;
-                gap: 8px;
+                justify-content: space-between;
+                gap: 10px;
             }
 
             .panel-lateral {
                 width: 100%;
                 max-width: 440px;
+                flex: 0 0 auto;
                 align-items: center;
                 text-align: center;
+                margin-top: 0;
             }
 
             .fila-marca {
-                gap: 8px;
-                margin-bottom: 2px;
+                gap: 9px;
+                margin-bottom: 4px;
             }
 
             .logo-ring {
-                width: 42px;
-                height: 42px;
+                width: 44px;
+                height: 44px;
             }
 
             h1 {
-                font-size: clamp(1.22rem, 5vw, 1.6rem);
+                font-size: clamp(1.3rem, 5.4vw, 1.7rem);
             }
 
             .tarjeta {
-                margin-top: 4px;
-                padding: 7px 10px;
-                border-radius: 12px;
+                margin-top: 6px;
+                padding: 9px 12px;
+                border-radius: 14px;
             }
 
             .tarjeta p {
-                font-size: .73rem;
-                line-height: 1.28;
+                font-size: .78rem;
+                line-height: 1.35;
             }
 
             .tarjeta span {
-                margin-top: 3px;
-                font-size: .69rem;
+                margin-top: 4px;
+                font-size: .72rem;
             }
 
             .sello-extra {
-                margin-top: 4px;
-                padding: 2px 8px;
-                font-size: .65rem;
+                margin-top: 5px;
+                padding: 3px 9px;
+                font-size: .68rem;
+            }
+
+            #zona-escena {
+                display: block;
+                width: 100%;
+                flex: 1 1 auto;
+                min-height: 220px;
+                pointer-events: none;
             }
 
             .pie {
                 width: 100%;
-                max-width: 440px;
+                max-width: 360px;
+                flex: 0 0 auto;
                 margin-top: 0;
                 display: flex;
                 flex-direction: row;
                 flex-wrap: nowrap;
                 justify-content: center;
                 align-items: center;
-                gap: 10px;
+                gap: 12px;
             }
 
             .btn-celebrar,
             .btn-salir {
                 flex: 1 1 0;
-                max-width: 170px;
-                padding: 9px 14px;
-                font-size: .85rem;
+                padding: 11px 16px;
+                font-size: .9rem;
                 white-space: nowrap;
             }
         }
@@ -634,8 +649,7 @@
             <img id="imgSustoGrinch" src="./grinch-susto.png" alt="¡Sorpresa!" crossorigin="anonymous" />
             <canvas id="canvasGrinchSinFondo" class="grinch-sin-fondo"></canvas>
             <div class="aviso-imagen">Guarda tu foto del Grinch como <strong>grinch-susto.png</strong> junto a
-                <code>index.html</code>
-            </div>
+                <code>index.html</code></div>
             <div class="grito-sorpresa">¡SORPRESA!</div>
         </div>
     </div>
@@ -657,6 +671,9 @@
                 <div class="sello-extra">🎄 Salud · Prosperidad · 2026</div>
             </div>
         </div>
+
+        <div id="zona-escena"></div>
+
         <div class="pie">
             <button class="btn-celebrar" id="btnCelebrar" onclick="celebrar()">🎆 Celebrar</button>
             <button class="btn-salir" id="btnSalir" onclick="salirDePagina()">🚪 Salir</button>
@@ -810,10 +827,22 @@
             const zonaIzq = ancho ? Math.min(338, W * 0.28) + 20 : 0;
             const areaDer = ancho ? W - zonaIzq : W;
             const cx = ancho ? zonaIzq + areaDer * 0.54 : W * 0.5;
-            const altoPino = ancho ? Math.min(H * 0.62, 490) : Math.min(H * 0.22, 175);
-            const baseY = ancho ? H - 22 : H * 0.56;
+
+            if (!ancho) {
+                const el = document.getElementById('zona-escena');
+                const rect = el ? el.getBoundingClientRect() : { top: 230, bottom: H - 80, height: H - 310 };
+                const altoDisponible = Math.max(190, rect.height);
+                const altoPino = Math.min(altoDisponible * 0.72, 265);
+                const baseY = rect.bottom - 26;
+                const topY = baseY - altoPino;
+                const anchoMax = Math.min(W * 0.56, altoPino * 0.88);
+                return { cx, topY, baseY, altoPino, anchoMax, ancho, zonaIzq };
+            }
+
+            const altoPino = Math.min(H * 0.62, 490);
+            const baseY = H - 22;
             const topY = baseY - altoPino;
-            const anchoMax = ancho ? Math.min(areaDer * 0.36, altoPino * 0.84) : Math.min(W * 0.48, altoPino * 0.88);
+            const anchoMax = Math.min(areaDer * 0.36, altoPino * 0.84);
             return { cx, topY, baseY, altoPino, anchoMax, ancho, zonaIzq };
         }
 
