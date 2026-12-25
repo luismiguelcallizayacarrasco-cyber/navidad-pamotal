@@ -20,18 +20,20 @@
             background: radial-gradient(ellipse at 68% 84%, #1a5434 0%, #091e26 54%, #03070c 100%);
             color: #fff;
             font-family: 'Poppins', sans-serif;
-            height: 100vh;
+            min-height: 100dvh;
             width: 100vw;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             position: relative;
         }
 
         canvas#escena {
-            position: absolute;
+            position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
             z-index: 1;
+            pointer-events: none;
         }
 
         #intro {
@@ -256,15 +258,14 @@
         .hud {
             position: relative;
             z-index: 10;
-            height: 100vh;
+            min-height: 100dvh;
             width: 100vw;
-            padding: 86px 28px 24px;
+            padding: 48px 28px 24px;
             display: grid;
             grid-template-columns: minmax(250px, 310px) 1fr;
             grid-template-rows: 1fr auto;
             gap: 12px 24px;
             pointer-events: none;
-            overflow: hidden;
         }
 
         .panel-lateral {
@@ -397,10 +398,11 @@
 
         @media (max-width: 859px) {
             .hud {
-                padding: 74px 14px 18px;
+                padding: 18px 14px calc(24px + env(safe-area-inset-bottom, 0px));
                 grid-template-columns: 1fr;
                 grid-template-rows: auto 1fr auto;
                 justify-items: center;
+                gap: 10px;
             }
 
             .panel-lateral {
@@ -410,10 +412,16 @@
                 margin-top: 0;
             }
 
+            .tarjeta {
+                padding: 10px 13px;
+            }
+
             .pie {
                 grid-column: 1;
                 grid-row: 3;
                 justify-content: center;
+                align-self: end;
+                margin-bottom: 6px;
             }
         }
 
@@ -545,7 +553,7 @@
                 <div class="sello-regalo" id="iconoRegalo">🎁</div>
             </div>
             <h2>¡Feliz Navidad!</h2>
-            <p class="detalle-texto"><strong>La Familia Pamotal te desea</strong> un día de felicidad.</p>
+            <p class="detalle-texto"><strong>La Familia Pamotal te desea</strong> una noche llena de luz.</p>
             <div class="cta-abrir">✨ Toca aquí para abrir la sorpresa</div>
         </div>
     </div>
@@ -555,8 +563,7 @@
             <img id="imgSustoGrinch" src="./grinch-susto.png" alt="¡Sorpresa!" crossorigin="anonymous" />
             <canvas id="canvasGrinchSinFondo" class="grinch-sin-fondo"></canvas>
             <div class="aviso-imagen">Guarda tu foto del Grinch como <strong>grinch-susto.png</strong> junto a
-                <code>index.html</code>
-            </div>
+                <code>index.html</code></div>
             <div class="grito-sorpresa">¡SORPRESA!</div>
         </div>
     </div>
@@ -730,10 +737,10 @@
             const zonaIzq = ancho ? Math.min(338, W * 0.28) + 20 : 0;
             const areaDer = ancho ? W - zonaIzq : W;
             const cx = ancho ? zonaIzq + areaDer * 0.54 : W * 0.5;
-            const altoPino = ancho ? Math.min(H * 0.62, 490) : Math.min(H * 0.33, 265);
-            const baseY = ancho ? H - 22 : H * 0.86;
+            const altoPino = ancho ? Math.min(H * 0.62, 490) : Math.min(H * 0.31, 240);
+            const baseY = ancho ? H - 22 : H * 0.87;
             const topY = baseY - altoPino;
-            const anchoMax = ancho ? Math.min(areaDer * 0.36, altoPino * 0.84) : Math.min(W * 0.58, altoPino * 0.94);
+            const anchoMax = ancho ? Math.min(areaDer * 0.36, altoPino * 0.84) : Math.min(W * 0.56, altoPino * 0.92);
             return { cx, topY, baseY, altoPino, anchoMax, ancho, zonaIzq };
         }
 
@@ -826,7 +833,7 @@
         }
         function dibujarPersonajes(cx, baseY, altoPino, anchoMax, ancho, zonaIzq) {
             const k = factorCiclo(); if (k <= 0.02) return;
-            const hImg = ancho ? Math.min(232, altoPino * 0.46) : 138, wSanta = hImg * (360 / 390), wGrinch = hImg * (380 / 410);
+            const hImg = ancho ? Math.min(232, altoPino * 0.46) : 132, wSanta = hImg * (360 / 390), wGrinch = hImg * (380 / 410);
             const minSantaX = ancho ? zonaIzq + 48 : 14;
             const sepMax = ancho ? Math.min(anchoMax * 0.58 + wSanta * 0.44, (W - zonaIzq - wSanta - 64) * 0.5) : anchoMax * 0.42 + hImg * 0.38;
             const sep = Math.max(0, sepMax) * (0.14 + 0.86 * k);
