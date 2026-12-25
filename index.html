@@ -398,22 +398,54 @@
 
         @media (max-width: 859px) {
             .hud {
-                padding: 18px 14px calc(24px + env(safe-area-inset-bottom, 0px));
+                padding: 36px 12px calc(14px + env(safe-area-inset-bottom, 0px));
                 grid-template-columns: 1fr;
                 grid-template-rows: auto 1fr auto;
                 justify-items: center;
-                gap: 10px;
+                gap: 6px;
             }
 
             .panel-lateral {
                 align-items: center;
                 text-align: center;
-                max-width: 520px;
+                max-width: 480px;
                 margin-top: 0;
             }
 
+            .fila-marca {
+                gap: 9px;
+                margin-bottom: 4px;
+            }
+
+            .logo-ring {
+                width: 48px;
+                height: 48px;
+            }
+
+            h1 {
+                font-size: clamp(1.32rem, 5.5vw, 1.75rem);
+            }
+
             .tarjeta {
-                padding: 10px 13px;
+                margin-top: 6px;
+                padding: 8px 12px;
+                border-radius: 13px;
+            }
+
+            .tarjeta p {
+                font-size: .77rem;
+                line-height: 1.35;
+            }
+
+            .tarjeta span {
+                margin-top: 4px;
+                font-size: .73rem;
+            }
+
+            .sello-extra {
+                margin-top: 5px;
+                padding: 3px 9px;
+                font-size: .68rem;
             }
 
             .pie {
@@ -421,7 +453,12 @@
                 grid-row: 3;
                 justify-content: center;
                 align-self: end;
-                margin-bottom: 6px;
+                margin-bottom: 2px;
+            }
+
+            .btn-celebrar {
+                padding: 9px 24px;
+                font-size: .88rem;
             }
         }
 
@@ -737,10 +774,10 @@
             const zonaIzq = ancho ? Math.min(338, W * 0.28) + 20 : 0;
             const areaDer = ancho ? W - zonaIzq : W;
             const cx = ancho ? zonaIzq + areaDer * 0.54 : W * 0.5;
-            const altoPino = ancho ? Math.min(H * 0.62, 490) : Math.min(H * 0.31, 240);
-            const baseY = ancho ? H - 22 : H * 0.87;
+            const altoPino = ancho ? Math.min(H * 0.62, 490) : Math.min(H * 0.29, 232);
+            const baseY = ancho ? H - 22 : H * 0.80;
             const topY = baseY - altoPino;
-            const anchoMax = ancho ? Math.min(areaDer * 0.36, altoPino * 0.84) : Math.min(W * 0.56, altoPino * 0.92);
+            const anchoMax = ancho ? Math.min(areaDer * 0.36, altoPino * 0.84) : Math.min(W * 0.54, altoPino * 0.92);
             return { cx, topY, baseY, altoPino, anchoMax, ancho, zonaIzq };
         }
 
@@ -799,8 +836,8 @@
             else if (tipo === 'copo') { dibujarCopoDorado(bx, by, r * 0.52, t * 0.45); }
             ctx.fillStyle = '#eab308'; ctx.fillRect(bx - r * 0.24, by - r - 4, r * 0.48, 5);
         }
-        function dibujarLazoYCampanas(cx) {
-            const sway = Math.sin(t * 3.0) * 0.06; ctx.save(); ctx.translate(cx, 38); ctx.rotate(sway);
+        function dibujarLazoYCampanas(cx, escala = 1) {
+            const sway = Math.sin(t * 3.0) * 0.06; ctx.save(); ctx.translate(cx, 30 * escala); ctx.scale(escala, escala); ctx.rotate(sway);
             [-16, 16].forEach(dx => { const g = ctx.createLinearGradient(dx - 14, 6, dx + 14, 38); g.addColorStop(0, '#fff7b8'); g.addColorStop(0.55, '#eab308'); g.addColorStop(1, '#713f12'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(dx - 9, 10); ctx.quadraticCurveTo(dx - 18, 30, dx - 20, 35); ctx.lineTo(dx + 20, 35); ctx.quadraticCurveTo(dx + 18, 30, dx + 9, 10); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#451a03'; ctx.beginPath(); ctx.arc(dx, 37, 4.8, 0, 6.28); ctx.fill(); });
             ctx.fillStyle = '#991b1b'; ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(-46, 38); ctx.lineTo(-26, 31); ctx.lineTo(-17, 44); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(46, 38); ctx.lineTo(26, 31); ctx.lineTo(17, 44); ctx.closePath(); ctx.fill();
             const rb = ctx.createLinearGradient(-50, -10, 50, 20); rb.addColorStop(0, '#ff6b5b'); rb.addColorStop(0.5, '#dc2626'); rb.addColorStop(1, '#7f1d1d'); ctx.fillStyle = rb;
@@ -808,14 +845,43 @@
             ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(-11, -8, 22, 24, 6); ctx.fill(); ctx.restore();
         }
         function dibujarMarcoNavideno(ancho, zonaIzq, cxArbol, baseY) {
-            if (!ancho) return; const sway = Math.sin(t * 1.3) * 2.5;
-            for (let i = 0; i <= 54; i++) {
-                const p = i / 54, x = p * W, y = 10 + Math.sin(p * Math.PI) * 18 + sway * 0.35;
-                for (let k = -3; k <= 3; k++) { const ang = Math.PI * 0.5 + k * 0.28 + Math.sin(t * 2 + i * 0.4) * 0.04, len = 24 + ((i * 7 + k * 5) % 14); ctx.strokeStyle = k % 2 === 0 ? '#14532d' : (k > 0 ? '#1f7a42' : '#0d3b21'); ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); ctx.stroke(); }
-                if (i % 4 === 0) { ctx.fillStyle = i % 8 === 0 ? '#ef4444' : '#facc15'; ctx.beginPath(); ctx.arc(x + 4, y + 18, 3.8, 0, 6.28); ctx.fill(); }
+            const sway = Math.sin(t * 1.3) * 2.5;
+            const pasos = ancho ? 54 : 26;
+            const hiloAlto = ancho ? 18 : 10;
+            for (let i = 0; i <= pasos; i++) {
+                const p = i / pasos, x = p * W, y = 6 + Math.sin(p * Math.PI) * hiloAlto + sway * 0.35;
+                const ramas = ancho ? 3 : 2;
+                for (let k = -ramas; k <= ramas; k++) {
+                    const ang = Math.PI * 0.5 + k * 0.28 + Math.sin(t * 2 + i * 0.4) * 0.04;
+                    const len = (ancho ? 24 : 14) + ((i * 7 + k * 5) % (ancho ? 14 : 8));
+                    ctx.strokeStyle = k % 2 === 0 ? '#14532d' : (k > 0 ? '#1f7a42' : '#0d3b21');
+                    ctx.lineWidth = ancho ? 2.6 : 2; ctx.lineCap = 'round';
+                    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); ctx.stroke();
+                }
+                if (i % 4 === 0) {
+                    ctx.fillStyle = i % 8 === 0 ? '#ef4444' : '#facc15';
+                    ctx.beginPath(); ctx.arc(x + 3, y + (ancho ? 18 : 11), ancho ? 3.8 : 2.8, 0, 6.28); ctx.fill();
+                }
             }
-            for (let i = 0; i <= 24; i++) { const p = i / 24, lx = 18 + (W - 36) * p, ly = 24 + Math.sin(p * Math.PI) * 18, glow = 0.6 + 0.4 * Math.sin(t * 3.8 + i); ctx.save(); ctx.globalAlpha = glow; const hg = ctx.createRadialGradient(lx, ly, 1, lx, ly, 16); hg.addColorStop(0, '#fff9db'); hg.addColorStop(0.45, 'rgba(255,215,0,.58)'); hg.addColorStop(1, 'rgba(255,215,0,0)'); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(lx, ly, 16, 0, 6.28); ctx.fill(); ctx.restore(); }
-            dibujarLazoYCampanas(W * 0.56);
+            const lucesN = ancho ? 24 : 12;
+            for (let i = 0; i <= lucesN; i++) {
+                const p = i / lucesN, lx = 14 + (W - 28) * p, ly = 18 + Math.sin(p * Math.PI) * hiloAlto, glow = 0.6 + 0.4 * Math.sin(t * 3.8 + i);
+                ctx.save(); ctx.globalAlpha = glow;
+                const hg = ctx.createRadialGradient(lx, ly, 1, lx, ly, ancho ? 16 : 11);
+                hg.addColorStop(0, '#fff9db'); hg.addColorStop(0.45, 'rgba(255,215,0,.58)'); hg.addColorStop(1, 'rgba(255,215,0,0)');
+                ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(lx, ly, ancho ? 16 : 11, 0, 6.28); ctx.fill(); ctx.restore();
+            }
+            if (!ancho) {
+                dibujarLazoYCampanas(W * 0.5, 0.58);
+                dibujarEsferaColgante(18, 22, 10, 'lisa');
+                dibujarEsferaColgante(W - 18, 22, 10, 'copo');
+                dibujarBastoncito(14, 46, -0.35, 0.62);
+                dibujarBastoncito(W - 22, 46, 0.35, 0.62);
+                dibujarCopoDorado(16, H * 0.52, 10, t * 0.35);
+                dibujarCopoDorado(W - 16, H * 0.52, 10, -t * 0.3);
+                return;
+            }
+            dibujarLazoYCampanas(W * 0.56, 1);
             dibujarEsferaColgante(zonaIzq + 56, 38, 17, 'lisa'); dibujarEsferaColgante(zonaIzq + 132, 26, 15, 'rayas'); dibujarEsferaColgante(W - 140, 28, 16, 'lisa'); dibujarEsferaColgante(W - 64, 60, 17, 'copo');
             dibujarBastoncito(zonaIzq + 28, 62, -0.35, 0.92);
             dibujarBastoncito(W - 42, 74, 0.35, 0.92);
@@ -833,20 +899,21 @@
         }
         function dibujarPersonajes(cx, baseY, altoPino, anchoMax, ancho, zonaIzq) {
             const k = factorCiclo(); if (k <= 0.02) return;
-            const hImg = ancho ? Math.min(232, altoPino * 0.46) : 132, wSanta = hImg * (360 / 390), wGrinch = hImg * (380 / 410);
-            const minSantaX = ancho ? zonaIzq + 48 : 14;
-            const sepMax = ancho ? Math.min(anchoMax * 0.58 + wSanta * 0.44, (W - zonaIzq - wSanta - 64) * 0.5) : anchoMax * 0.42 + hImg * 0.38;
+            const hImg = ancho ? Math.min(232, altoPino * 0.46) : Math.min(126, altoPino * 0.56);
+            const wSanta = hImg * (360 / 390), wGrinch = hImg * (380 / 410);
+            const minSantaX = ancho ? zonaIzq + 48 : 8;
+            const sepMax = ancho ? Math.min(anchoMax * 0.58 + wSanta * 0.44, (W - zonaIzq - wSanta - 64) * 0.5) : anchoMax * 0.46 + wSanta * 0.36;
             const sep = Math.max(0, sepMax) * (0.14 + 0.86 * k);
             const santaX = Math.max(minSantaX, cx - sep - wSanta * 0.5);
-            const grinchX = Math.min(W - wGrinch - 26, cx + sep - wGrinch * 0.5);
+            const grinchX = Math.min(W - wGrinch - 8, cx + sep - wGrinch * 0.5);
             const reboteS = Math.abs(Math.sin(t * 5.2)) * (6 + energia * 3.5) * k, reboteG = Math.abs(Math.sin(t * 5.2 + 1.4)) * (8 + energia * 3.5) * k;
             ctx.save(); ctx.translate(santaX + wSanta * 0.5, baseY - hImg * 0.5 - reboteS); ctx.rotate(Math.sin(t * 4.5) * 0.04 * k); if (santaImg.complete) ctx.drawImage(santaImg, -wSanta * 0.5, -hImg * 0.5, wSanta, hImg); ctx.restore();
             ctx.save(); ctx.translate(grinchX + wGrinch * 0.5, baseY - hImg * 0.5 - reboteG); ctx.rotate(-Math.sin(t * 4.5) * 0.05 * k); if (grinchImg.complete) ctx.drawImage(grinchImg, -wGrinch * 0.5, -hImg * 0.5, wGrinch, hImg); ctx.restore();
             if (mostrarSorpresa > 0 && k > 0.55) {
                 ctx.globalAlpha = Math.min(1, mostrarSorpresa);
-                const limiteIzqBurbuja = ancho ? zonaIzq + 14 : 10;
-                dibujarBurbuja(santaX + wSanta * 0.56, baseY - hImg - reboteS - 20, '¡FELIZ NAVIDAD! 🎅', '#ffd700', limiteIzqBurbuja);
-                dibujarBurbuja(grinchX + wGrinch * 0.5, baseY - hImg - reboteG - 20, '¡HO HO HO! 😈', '#a8ff3e', limiteIzqBurbuja);
+                const limiteIzqBurbuja = ancho ? zonaIzq + 14 : 8;
+                dibujarBurbuja(santaX + wSanta * 0.56, baseY - hImg - reboteS - 18, '¡FELIZ NAVIDAD! 🎅', '#ffd700', limiteIzqBurbuja);
+                dibujarBurbuja(grinchX + wGrinch * 0.5, baseY - hImg - reboteG - 18, '¡HO HO HO! 😈', '#a8ff3e', limiteIzqBurbuja);
                 ctx.globalAlpha = 1;
             }
         }
@@ -855,7 +922,7 @@
             cajas.forEach(g => { const w = g.w * escala, h = g.h * escala, x = cx + g.dx * escala - w / 2, y = baseY - h + 10 * escala; ctx.fillStyle = g.c; ctx.beginPath(); ctx.roundRect(x, y, w, h, 4); ctx.fill(); ctx.fillStyle = g.l; ctx.fillRect(x + w / 2 - 2.5 * escala, y, 5 * escala, h); ctx.fillRect(x, y + h / 2 - 2.5 * escala, w, 5 * escala); });
         }
         function dibujarPino(cx, topY, alto, anchoMax) {
-            const baseY = topY + alto, escala = Math.max(0.72, Math.min(1.22, anchoMax / 230));
+            const baseY = topY + alto, escala = Math.max(0.68, Math.min(1.22, anchoMax / 230));
             const gSuelo = ctx.createRadialGradient(cx, baseY + 10, 8, cx, baseY + 10, anchoMax * 0.72); gSuelo.addColorStop(0, 'rgba(255,215,0,.36)'); gSuelo.addColorStop(0.55, 'rgba(158,240,26,.16)'); gSuelo.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gSuelo; ctx.beginPath(); ctx.ellipse(cx, baseY + 10, anchoMax * 0.72, 22, 0, 0, 6.28); ctx.fill();
             dibujarRegalos(cx, baseY, escala); ctx.fillStyle = '#4e2c16'; ctx.beginPath(); ctx.roundRect(cx - 18 * escala, baseY - 14 * escala, 36 * escala, 28 * escala, 5); ctx.fill();
             for (let i = 4; i >= 0; i--) { const k = i / 4, yTop = topY + k * alto * 0.65, yBot = yTop + alto * (0.29 + (1 - k) * 0.07), w = anchoMax * (0.34 + k * 0.68), sway = Math.sin(t * 1.2 + i * 0.65) * (2.5 + energia * 3.5); const grad = ctx.createLinearGradient(cx - w * 0.5, yTop, cx + w * 0.5, yBot); grad.addColorStop(0, '#2b8a4b'); grad.addColorStop(0.55, '#135432'); grad.addColorStop(1, '#092b1c'); ctx.fillStyle = grad; ctx.beginPath(); ctx.moveTo(cx + sway * 0.35, yTop); for (let d = 1; d <= 7; d++) { const p = d / 7; ctx.lineTo(cx + p * w * 0.52 + sway * p, yTop + (yBot - yTop) * p - (d % 2 === 0 ? 7 : 0)); } ctx.quadraticCurveTo(cx + sway, yBot + 14, cx - w * 0.52 + sway, yBot); for (let d = 6; d >= 0; d--) { const p = d / 7; ctx.lineTo(cx - p * w * 0.52 + sway * p, yTop + (yBot - yTop) * p - (d % 2 === 0 ? 7 : 0)); } ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(255,224,102,.36)'; ctx.lineWidth = 1; ctx.stroke(); }
