@@ -260,7 +260,7 @@
             z-index: 10;
             min-height: 100dvh;
             width: 100vw;
-            padding: 48px 28px 24px;
+            padding: 44px 28px 22px;
             display: grid;
             grid-template-columns: minmax(250px, 310px) 1fr;
             grid-template-rows: 1fr auto;
@@ -272,7 +272,7 @@
             grid-column: 1;
             grid-row: 1;
             align-self: start;
-            margin-top: 4px;
+            margin-top: 2px;
             width: 100%;
             max-width: 310px;
             min-width: 0;
@@ -419,12 +419,12 @@
 
         @media (max-width: 859px) {
             .hud {
-                padding: 34px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+                padding: 36px 12px calc(12px + env(safe-area-inset-bottom, 0px));
                 grid-template-columns: 1fr;
                 grid-template-rows: auto auto;
                 justify-items: center;
                 align-content: start;
-                gap: 10px;
+                gap: 256px;
             }
 
             .panel-lateral {
@@ -435,46 +435,45 @@
             }
 
             .fila-marca {
-                gap: 9px;
-                margin-bottom: 4px;
+                gap: 8px;
+                margin-bottom: 3px;
             }
 
             .logo-ring {
-                width: 46px;
-                height: 46px;
+                width: 44px;
+                height: 44px;
             }
 
             h1 {
-                font-size: clamp(1.28rem, 5.4vw, 1.7rem);
+                font-size: clamp(1.25rem, 5.2vw, 1.65rem);
             }
 
             .tarjeta {
-                margin-top: 5px;
-                padding: 8px 12px;
+                margin-top: 4px;
+                padding: 7px 11px;
                 border-radius: 13px;
             }
 
             .tarjeta p {
-                font-size: .76rem;
-                line-height: 1.32;
+                font-size: .74rem;
+                line-height: 1.3;
             }
 
             .tarjeta span {
-                margin-top: 4px;
-                font-size: .72rem;
+                margin-top: 3px;
+                font-size: .7rem;
             }
 
             .sello-extra {
-                margin-top: 5px;
-                padding: 3px 9px;
-                font-size: .68rem;
+                margin-top: 4px;
+                padding: 2px 8px;
+                font-size: .66rem;
             }
 
             .pie {
                 grid-column: 1;
                 grid-row: 2;
                 justify-content: center;
-                margin-top: 196px;
                 gap: 10px;
             }
 
@@ -802,10 +801,10 @@
             const zonaIzq = ancho ? Math.min(338, W * 0.28) + 20 : 0;
             const areaDer = ancho ? W - zonaIzq : W;
             const cx = ancho ? zonaIzq + areaDer * 0.54 : W * 0.5;
-            const altoPino = ancho ? Math.min(H * 0.62, 490) : Math.min(H * 0.25, 200);
-            const baseY = ancho ? H - 22 : H * 0.73;
+            const altoPino = ancho ? Math.min(H * 0.62, 490) : Math.min(H * 0.25, 195);
+            const baseY = ancho ? H - 22 : H * 0.65;
             const topY = baseY - altoPino;
-            const anchoMax = ancho ? Math.min(areaDer * 0.36, altoPino * 0.84) : Math.min(W * 0.52, altoPino * 0.92);
+            const anchoMax = ancho ? Math.min(areaDer * 0.36, altoPino * 0.84) : Math.min(W * 0.50, altoPino * 0.90);
             return { cx, topY, baseY, altoPino, anchoMax, ancho, zonaIzq };
         }
 
@@ -905,8 +904,8 @@
                 dibujarEsferaColgante(W - 18, 22, 10, 'copo');
                 dibujarBastoncito(14, 46, -0.35, 0.62);
                 dibujarBastoncito(W - 22, 46, 0.35, 0.62);
-                dibujarCopoDorado(16, H * 0.50, 10, t * 0.35);
-                dibujarCopoDorado(W - 16, H * 0.50, 10, -t * 0.3);
+                dibujarCopoDorado(16, H * 0.46, 10, t * 0.35);
+                dibujarCopoDorado(W - 16, H * 0.46, 10, -t * 0.3);
                 return;
             }
             dibujarLazoYCampanas(W * 0.56, 1);
@@ -927,7 +926,7 @@
         }
         function dibujarPersonajes(cx, baseY, altoPino, anchoMax, ancho, zonaIzq) {
             const k = factorCiclo(); if (k <= 0.02) return;
-            const hImg = ancho ? Math.min(232, altoPino * 0.46) : Math.min(114, altoPino * 0.56);
+            const hImg = ancho ? Math.min(232, altoPino * 0.46) : Math.min(110, altoPino * 0.56);
             const wSanta = hImg * (360 / 390), wGrinch = hImg * (380 / 410);
             const minSantaX = ancho ? zonaIzq + 48 : 8;
             const sepMax = ancho ? Math.min(anchoMax * 0.58 + wSanta * 0.44, (W - zonaIzq - wSanta - 64) * 0.5) : anchoMax * 0.46 + wSanta * 0.36;
