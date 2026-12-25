@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Feliz Navidad · Familia Pamotal</title>
+    <title>Feliz Navidad y Próspero Año Nuevo · Familia Pamotal</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap');
 
         * {
             margin: 0;
@@ -48,7 +48,7 @@
             text-align: center;
             padding: 24px;
             cursor: pointer;
-            transition: opacity .55s ease, transform .55s cubic-bezier(.22, 1, .36, 1);
+            transition: opacity .28s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
         }
 
         #intro.oculto {
@@ -133,7 +133,7 @@
 
         #intro h2 {
             font-family: 'Cinzel Decorative', serif;
-            font-size: clamp(1.45rem, 4.4vw, 1.95rem);
+            font-size: clamp(1.32rem, 4.2vw, 1.85rem);
             font-weight: 900;
             background: linear-gradient(90deg, #fff6b3, #ffd700, #ff9f1c, #ffd700);
             -webkit-background-clip: text;
@@ -183,7 +183,7 @@
         #susto-grinch.activo {
             opacity: 1;
             pointer-events: auto;
-            animation: flashRojo .15s ease-in-out 4, sustoMantener .35s ease-out forwards;
+            animation: flashRojo .15s ease-in-out 4, sustoMantener .18s ease-out forwards;
         }
 
         #susto-grinch.saliendo {
@@ -192,12 +192,12 @@
 
         #susto-grinch .grinch-wrap {
             position: relative;
-            width: min(90vw, 540px);
-            height: min(84vh, 640px);
+            width: min(92vw, 540px);
+            height: min(82dvh, 640px);
             display: grid;
             place-items: center;
             filter: drop-shadow(0 0 36px rgba(168, 255, 62, 0.35)) drop-shadow(0 22px 46px rgba(0, 0, 0, 0.95));
-            animation: grinchJumpscare 1.15s cubic-bezier(.12, .98, .25, 1) forwards;
+            animation: grinchJumpscare .95s cubic-bezier(.12, .98, .25, 1) forwards;
         }
 
         #susto-grinch img,
@@ -206,7 +206,7 @@
             height: 100%;
             object-fit: contain;
             display: block;
-            transform-origin: 50% 72%;
+            transform-origin: 50% 62%;
         }
 
         #susto-grinch.recortado img {
@@ -219,18 +219,22 @@
 
         .grito-sorpresa {
             position: absolute;
-            bottom: 5%;
+            z-index: 5;
+            bottom: 14%;
             left: 50%;
             transform: translateX(-50%) rotate(-3deg);
             font-family: 'Cinzel Decorative', serif;
             font-weight: 900;
-            font-size: clamp(2.2rem, 8vw, 4.3rem);
+            font-size: clamp(1.9rem, 7.2vw, 4rem);
             letter-spacing: .04em;
             color: #fff6b3;
             text-transform: uppercase;
             white-space: nowrap;
-            -webkit-text-stroke: 2.5px #7f1d1d;
-            text-shadow: 0 6px 0 #450a0a, 0 0 28px rgba(255, 215, 0, .95);
+            padding: 4px 16px;
+            border-radius: 14px;
+            background: rgba(69, 10, 10, 0.72);
+            -webkit-text-stroke: 2px #7f1d1d;
+            text-shadow: 0 5px 0 #450a0a, 0 0 28px rgba(255, 215, 0, .95);
             animation: gritoPulso .13s ease-in-out infinite alternate;
         }
 
@@ -310,19 +314,57 @@
         }
 
         .submarca {
-            font-size: .74rem;
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 5px 14px 6px 12px;
+            border-radius: 999px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.38rem, 2.2vw, 1.88rem);
+            font-weight: 400;
+            letter-spacing: .04em;
+            line-height: 1.02;
+            text-transform: none;
+            background: linear-gradient(135deg, rgba(255, 215, 0, .20), rgba(168, 255, 62, .12));
+            border: 1px solid rgba(255, 232, 133, .65);
+            box-shadow: 0 0 18px rgba(255, 215, 0, .25), inset 0 0 10px rgba(255, 255, 255, .12);
+        }
+
+        .submarca .linea-marca {
+            background: linear-gradient(90deg, #fffbe0 0%, #ffd700 48%, #a8ff3e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .65));
+        }
+
+        .submarca .linea-desea {
+            font-family: 'Poppins', sans-serif;
+            font-size: .64rem;
             font-weight: 700;
-            letter-spacing: .16em;
+            letter-spacing: .24em;
             text-transform: uppercase;
-            color: #a8ff3e;
-            text-shadow: 0 0 12px rgba(168, 255, 62, .28);
+            color: #fff3b0;
+            margin-top: 1px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, .45);
+        }
+
+        .submarca::after {
+            content: "✦";
+            position: absolute;
+            right: -6px;
+            top: -7px;
+            font-size: .78rem;
+            color: #fff6b3;
+            text-shadow: 0 0 10px #ffd700;
+            animation: destelloMarca 2.2s ease-in-out infinite;
         }
 
         h1 {
             font-family: 'Cinzel Decorative', serif;
             font-weight: 900;
-            font-size: clamp(1.62rem, 2.8vw, 2.3rem);
-            line-height: 1.05;
+            font-size: clamp(1.38rem, 2.4vw, 2.05rem);
+            line-height: 1.08;
             background: linear-gradient(90deg, #fff6b3, #ffd700, #ff9f1c, #a8ff3e);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -455,8 +497,14 @@
                 height: 44px;
             }
 
+            .submarca {
+                align-items: center;
+                padding: 5px 15px;
+                font-size: clamp(1.42rem, 6.2vw, 1.85rem);
+            }
+
             h1 {
-                font-size: clamp(1.3rem, 5.4vw, 1.7rem);
+                font-size: clamp(1.1rem, 4.6vw, 1.52rem);
             }
 
             .tarjeta {
@@ -508,6 +556,20 @@
                 padding: 11px 16px;
                 font-size: .9rem;
                 white-space: nowrap;
+            }
+        }
+
+        @keyframes destelloMarca {
+
+            0%,
+            100% {
+                transform: scale(.85) rotate(0deg);
+                opacity: .75;
+            }
+
+            50% {
+                transform: scale(1.25) rotate(22deg);
+                opacity: 1;
             }
         }
 
@@ -564,7 +626,7 @@
 
         @keyframes sustoMantener {
             from {
-                opacity: .92;
+                opacity: .96;
             }
 
             to {
@@ -584,41 +646,41 @@
 
         @keyframes grinchJumpscare {
             0% {
-                transform: scale(.48) translateY(38px) scaleX(1.05) scaleY(.92);
+                transform: scale(.72) translateY(16px) scaleX(1.04) scaleY(.94);
             }
 
             14% {
-                transform: scale(1.24) translate(-11px, -10px) rotate(-2.5deg) scaleX(.97) scaleY(1.05);
+                transform: scale(1.18) translate(-10px, -8px) rotate(-2.5deg) scaleX(.97) scaleY(1.04);
             }
 
             28% {
-                transform: scale(1.16) translate(12px, 6px) rotate(2.8deg) scaleX(1.03) scaleY(.97);
+                transform: scale(1.12) translate(11px, 5px) rotate(2.6deg) scaleX(1.03) scaleY(.97);
             }
 
             44% {
-                transform: scale(1.28) translate(-9px, 3px) rotate(-2deg) scaleX(.98) scaleY(1.04);
+                transform: scale(1.22) translate(-8px, 3px) rotate(-2deg) scaleX(.98) scaleY(1.03);
             }
 
             62% {
-                transform: scale(1.20) translate(8px, -4px) rotate(1.8deg);
+                transform: scale(1.16) translate(7px, -4px) rotate(1.8deg);
             }
 
             82% {
-                transform: scale(1.34) translateY(-6px);
+                transform: scale(1.25) translateY(-5px);
             }
 
             100% {
-                transform: scale(1.32) translateY(-8px);
+                transform: scale(1.22) translateY(-6px);
             }
         }
 
         @keyframes gritoPulso {
             from {
-                transform: translateX(-50%) scale(.95) rotate(-3deg);
+                transform: translateX(-50%) scale(.96) rotate(-2.5deg);
             }
 
             to {
-                transform: translateX(-50%) scale(1.12) rotate(2.5deg);
+                transform: translateX(-50%) scale(1.08) rotate(2deg);
             }
         }
     </style>
@@ -638,8 +700,8 @@
                 <div class="aro-giratorio"></div>
                 <div class="sello-regalo" id="iconoRegalo">🎁</div>
             </div>
-            <h2>¡Feliz Navidad!</h2>
-            <p class="detalle-texto"><strong>La Familia Pamotal te desea</strong> una noche llena de luz.</p>
+            <h2>¡Feliz Navidad y Próspero Año Nuevo!</h2>
+            <p class="detalle-texto"><strong>La Familia Pamotal te desea</strong> un día lleno de felicidad.</p>
             <div class="cta-abrir">✨ Toca aquí para abrir la sorpresa</div>
         </div>
     </div>
@@ -662,13 +724,16 @@
                     <img src="./logo.png" alt="Familia Pamotal"
                         onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><circle cx=%2260%22 cy=%2260%22 r=%2258%22 fill=%22%2377bc1f%22/><path d=%22M32,74 Q60,22 88,74 Z%22 fill=%22%23fff%22/><circle cx=%2260%22 cy=%2256%22 r=%2214%22 fill=%22%23f39200%22/></svg>'" />
                 </div>
-                <div class="submarca">La Familia Pamotal<br>te desea</div>
+                <div class="submarca">
+                    <span class="linea-marca">La Familia Pamotal</span>
+                    <span class="linea-desea">te desea</span>
+                </div>
             </div>
-            <h1>¡Feliz Navidad!</h1>
+            <h1>¡Feliz Navidad y Próspero Año Nuevo!</h1>
             <div class="tarjeta">
                 <p>“Que la magia de esta Navidad ilumine tu hogar con paz, unión e infinitas bendiciones.”</p>
                 <span>— Con cariño, Familia Pamotal ✨</span>
-                <div class="sello-extra">🎄 Salud · Prosperidad · 2026</div>
+                <div class="sello-extra">🎄 Salud · Prosperidad · 2027</div>
             </div>
         </div>
 
@@ -1182,23 +1247,27 @@
             finalizarSusto();
         }
 
-        async function abrirTarjeta() {
+        function abrirTarjeta() {
             if (abriendo) return;
             abriendo = true;
             document.getElementById('iconoRegalo').textContent = '✨';
-            document.getElementById('intro').classList.add('oculto');
-
-            if (!ctxAudio) ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
-            if (ctxAudio.state === 'suspended') await ctxAudio.resume().catch(() => { });
-
-            await iniciarFondoNavidad(0.22);
 
             const susto = document.getElementById('susto-grinch');
             susto.classList.remove('activo', 'saliendo');
             void susto.offsetWidth;
             susto.classList.add('activo');
 
-            golpeSustoAudio(finalizarSusto);
+            document.getElementById('intro').classList.add('oculto');
+
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!ctxAudio && AudioCtx) ctxAudio = new AudioCtx();
+            if (ctxAudio && ctxAudio.state === 'suspended') {
+                ctxAudio.resume().then(() => golpeSustoAudio(finalizarSusto)).catch(() => { });
+            } else {
+                golpeSustoAudio(finalizarSusto);
+            }
+
+            iniciarFondoNavidad(0.22).catch(() => { });
             timerSalidaSusto = setTimeout(finalizarSusto, 1350);
         }
 
