@@ -422,19 +422,20 @@
 
         @media (max-width: 859px) {
             .hud {
-                padding: 34px 10px calc(10px + env(safe-area-inset-bottom, 0px));
-                grid-template-columns: 1fr;
-                grid-template-rows: auto auto;
-                justify-items: center;
-                align-content: start;
-                gap: 6px;
+                min-height: 100dvh;
+                padding: 26px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
             }
 
             .panel-lateral {
+                width: 100%;
+                max-width: 440px;
                 align-items: center;
                 text-align: center;
-                max-width: 480px;
-                margin-top: 0;
             }
 
             .fila-marca {
@@ -474,21 +475,24 @@
             }
 
             .pie {
-                grid-column: 1;
-                grid-row: 2;
+                width: 100%;
+                max-width: 440px;
+                margin-top: 0;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
                 justify-content: center;
+                align-items: center;
                 gap: 10px;
-                margin-top: 204px;
             }
 
-            .btn-celebrar {
-                padding: 9px 18px;
-                font-size: .85rem;
-            }
-
+            .btn-celebrar,
             .btn-salir {
-                padding: 9px 16px;
-                font-size: .84rem;
+                flex: 1 1 0;
+                max-width: 170px;
+                padding: 9px 14px;
+                font-size: .85rem;
+                white-space: nowrap;
             }
         }
 
@@ -630,7 +634,8 @@
             <img id="imgSustoGrinch" src="./grinch-susto.png" alt="¡Sorpresa!" crossorigin="anonymous" />
             <canvas id="canvasGrinchSinFondo" class="grinch-sin-fondo"></canvas>
             <div class="aviso-imagen">Guarda tu foto del Grinch como <strong>grinch-susto.png</strong> junto a
-                <code>index.html</code></div>
+                <code>index.html</code>
+            </div>
             <div class="grito-sorpresa">¡SORPRESA!</div>
         </div>
     </div>
