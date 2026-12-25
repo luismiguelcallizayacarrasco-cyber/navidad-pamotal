@@ -257,7 +257,7 @@
 
         .hud {
             position: relative;
-            z-index: 10;
+            z-index: 25;
             min-height: 100dvh;
             width: 100vw;
             padding: 44px 28px 22px;
@@ -374,7 +374,8 @@
             grid-column: 1;
             grid-row: 2;
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: row;
+            flex-wrap: nowrap;
             align-items: center;
             gap: 10px;
             justify-content: flex-start;
@@ -382,15 +383,16 @@
         }
 
         .btn-celebrar {
-            padding: 12px 26px;
+            padding: 12px 24px;
             border-radius: 999px;
             border: 1.5px solid #fff3b0;
             background: linear-gradient(135deg, #ff9f1c 0%, #77bc1f 60%, #a8ff3e 100%);
             color: #07140d;
             font-family: 'Poppins', sans-serif;
             font-weight: 700;
-            font-size: .95rem;
+            font-size: .92rem;
             cursor: pointer;
+            white-space: nowrap;
             box-shadow: 0 0 26px rgba(255, 215, 0, .48), 0 8px 22px rgba(0, 0, 0, .48);
             transition: transform .18s ease;
         }
@@ -402,14 +404,15 @@
         .btn-salir {
             padding: 12px 20px;
             border-radius: 999px;
-            border: 1.5px solid rgba(255, 160, 160, .85);
-            background: linear-gradient(135deg, rgba(153, 27, 27, .95), rgba(69, 10, 10, .96));
-            color: #fff3b0;
+            border: 1.5px solid rgba(255, 160, 160, .9);
+            background: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+            color: #fff6b3;
             font-family: 'Poppins', sans-serif;
             font-weight: 700;
-            font-size: .92rem;
+            font-size: .9rem;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+            white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
             transition: transform .18s ease;
         }
 
@@ -419,12 +422,12 @@
 
         @media (max-width: 859px) {
             .hud {
-                padding: 36px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+                padding: 34px 10px calc(10px + env(safe-area-inset-bottom, 0px));
                 grid-template-columns: 1fr;
                 grid-template-rows: auto auto;
                 justify-items: center;
                 align-content: start;
-                gap: 256px;
+                gap: 6px;
             }
 
             .panel-lateral {
@@ -436,38 +439,38 @@
 
             .fila-marca {
                 gap: 8px;
-                margin-bottom: 3px;
+                margin-bottom: 2px;
             }
 
             .logo-ring {
-                width: 44px;
-                height: 44px;
+                width: 42px;
+                height: 42px;
             }
 
             h1 {
-                font-size: clamp(1.25rem, 5.2vw, 1.65rem);
+                font-size: clamp(1.22rem, 5vw, 1.6rem);
             }
 
             .tarjeta {
                 margin-top: 4px;
-                padding: 7px 11px;
-                border-radius: 13px;
+                padding: 7px 10px;
+                border-radius: 12px;
             }
 
             .tarjeta p {
-                font-size: .74rem;
-                line-height: 1.3;
+                font-size: .73rem;
+                line-height: 1.28;
             }
 
             .tarjeta span {
                 margin-top: 3px;
-                font-size: .7rem;
+                font-size: .69rem;
             }
 
             .sello-extra {
                 margin-top: 4px;
                 padding: 2px 8px;
-                font-size: .66rem;
+                font-size: .65rem;
             }
 
             .pie {
@@ -475,16 +478,17 @@
                 grid-row: 2;
                 justify-content: center;
                 gap: 10px;
+                margin-top: 204px;
             }
 
             .btn-celebrar {
-                padding: 9px 22px;
-                font-size: .88rem;
+                padding: 9px 18px;
+                font-size: .85rem;
             }
 
             .btn-salir {
-                padding: 9px 18px;
-                font-size: .86rem;
+                padding: 9px 16px;
+                font-size: .84rem;
             }
         }
 
@@ -801,10 +805,10 @@
             const zonaIzq = ancho ? Math.min(338, W * 0.28) + 20 : 0;
             const areaDer = ancho ? W - zonaIzq : W;
             const cx = ancho ? zonaIzq + areaDer * 0.54 : W * 0.5;
-            const altoPino = ancho ? Math.min(H * 0.62, 490) : Math.min(H * 0.25, 195);
-            const baseY = ancho ? H - 22 : H * 0.65;
+            const altoPino = ancho ? Math.min(H * 0.62, 490) : Math.min(H * 0.22, 175);
+            const baseY = ancho ? H - 22 : H * 0.56;
             const topY = baseY - altoPino;
-            const anchoMax = ancho ? Math.min(areaDer * 0.36, altoPino * 0.84) : Math.min(W * 0.50, altoPino * 0.90);
+            const anchoMax = ancho ? Math.min(areaDer * 0.36, altoPino * 0.84) : Math.min(W * 0.48, altoPino * 0.88);
             return { cx, topY, baseY, altoPino, anchoMax, ancho, zonaIzq };
         }
 
@@ -904,8 +908,8 @@
                 dibujarEsferaColgante(W - 18, 22, 10, 'copo');
                 dibujarBastoncito(14, 46, -0.35, 0.62);
                 dibujarBastoncito(W - 22, 46, 0.35, 0.62);
-                dibujarCopoDorado(16, H * 0.46, 10, t * 0.35);
-                dibujarCopoDorado(W - 16, H * 0.46, 10, -t * 0.3);
+                dibujarCopoDorado(16, H * 0.42, 10, t * 0.35);
+                dibujarCopoDorado(W - 16, H * 0.42, 10, -t * 0.3);
                 return;
             }
             dibujarLazoYCampanas(W * 0.56, 1);
@@ -926,7 +930,7 @@
         }
         function dibujarPersonajes(cx, baseY, altoPino, anchoMax, ancho, zonaIzq) {
             const k = factorCiclo(); if (k <= 0.02) return;
-            const hImg = ancho ? Math.min(232, altoPino * 0.46) : Math.min(110, altoPino * 0.56);
+            const hImg = ancho ? Math.min(232, altoPino * 0.46) : Math.min(104, altoPino * 0.58);
             const wSanta = hImg * (360 / 390), wGrinch = hImg * (380 / 410);
             const minSantaX = ancho ? zonaIzq + 48 : 8;
             const sepMax = ancho ? Math.min(anchoMax * 0.58 + wSanta * 0.44, (W - zonaIzq - wSanta - 64) * 0.5) : anchoMax * 0.46 + wSanta * 0.36;
@@ -949,7 +953,7 @@
             cajas.forEach(g => { const w = g.w * escala, h = g.h * escala, x = cx + g.dx * escala - w / 2, y = baseY - h + 10 * escala; ctx.fillStyle = g.c; ctx.beginPath(); ctx.roundRect(x, y, w, h, 4); ctx.fill(); ctx.fillStyle = g.l; ctx.fillRect(x + w / 2 - 2.5 * escala, y, 5 * escala, h); ctx.fillRect(x, y + h / 2 - 2.5 * escala, w, 5 * escala); });
         }
         function dibujarPino(cx, topY, alto, anchoMax) {
-            const baseY = topY + alto, escala = Math.max(0.62, Math.min(1.22, anchoMax / 230));
+            const baseY = topY + alto, escala = Math.max(0.60, Math.min(1.22, anchoMax / 230));
             const gSuelo = ctx.createRadialGradient(cx, baseY + 10, 8, cx, baseY + 10, anchoMax * 0.72); gSuelo.addColorStop(0, 'rgba(255,215,0,.36)'); gSuelo.addColorStop(0.55, 'rgba(158,240,26,.16)'); gSuelo.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gSuelo; ctx.beginPath(); ctx.ellipse(cx, baseY + 10, anchoMax * 0.72, 22, 0, 0, 6.28); ctx.fill();
             dibujarRegalos(cx, baseY, escala); ctx.fillStyle = '#4e2c16'; ctx.beginPath(); ctx.roundRect(cx - 18 * escala, baseY - 14 * escala, 36 * escala, 28 * escala, 5); ctx.fill();
             for (let i = 4; i >= 0; i--) { const k = i / 4, yTop = topY + k * alto * 0.65, yBot = yTop + alto * (0.29 + (1 - k) * 0.07), w = anchoMax * (0.34 + k * 0.68), sway = Math.sin(t * 1.2 + i * 0.65) * (2.5 + energia * 3.5); const grad = ctx.createLinearGradient(cx - w * 0.5, yTop, cx + w * 0.5, yBot); grad.addColorStop(0, '#2b8a4b'); grad.addColorStop(0.55, '#135432'); grad.addColorStop(1, '#092b1c'); ctx.fillStyle = grad; ctx.beginPath(); ctx.moveTo(cx + sway * 0.35, yTop); for (let d = 1; d <= 7; d++) { const p = d / 7; ctx.lineTo(cx + p * w * 0.52 + sway * p, yTop + (yBot - yTop) * p - (d % 2 === 0 ? 7 : 0)); } ctx.quadraticCurveTo(cx + sway, yBot + 14, cx - w * 0.52 + sway, yBot); for (let d = 6; d >= 0; d--) { const p = d / 7; ctx.lineTo(cx - p * w * 0.52 + sway * p, yTop + (yBot - yTop) * p - (d % 2 === 0 ? 7 : 0)); } ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(255,224,102,.36)'; ctx.lineWidth = 1; ctx.stroke(); }
@@ -1045,10 +1049,7 @@
         function salirDePagina() {
             detenerTodoAudio();
             try { window.open('', '_self'); window.close(); } catch (_) { }
-            setTimeout(() => {
-                document.body.innerHTML = '<div style="min-height:100dvh;display:grid;place-items:center;background:#040d10;color:#fff6b3;font-family:Poppins,sans-serif;text-align:center;padding:24px;"><div><h2 style="margin-bottom:8px;">¡Hasta pronto!</h2><p style="color:#cbd5e1;font-size:.92rem;">El audio se detuvo. Ya puedes cerrar esta pestaña.</p></div></div>';
-                try { window.location.replace('about:blank'); } catch (_) { }
-            }, 120);
+            document.body.innerHTML = '<div style="min-height:100dvh;display:grid;place-items:center;background:#040d10;color:#fff6b3;font-family:Poppins,sans-serif;text-align:center;padding:24px;"><div><h2 style="margin-bottom:8px;">¡Hasta pronto!</h2><p style="color:#cbd5e1;font-size:.92rem;">El audio se detuvo por completo. Ya puedes cerrar esta pestaña.</p></div></div>';
         }
 
         window.addEventListener('pagehide', detenerTodoAudio);
